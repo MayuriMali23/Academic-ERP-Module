@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIMDR ERP - ER Diagram</title>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: Arial, sans-serif; }
+        #mynetwork { width: 100%; height: 100vh; background-color: #ffffff; }
+        .controls { position: absolute; top: 10px; left: 10px; z-index: 100; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <h3>CIMDR ERP Database Diagram</h3>
+        <p>Interactive Chen's Notation ER Diagram.</p>
+        <p><small>Drag nodes to rearrange. Scroll to zoom.</small></p>
+    </div>
+    <div id="mynetwork"></div>
+
+    <script type="text/javascript">
+        // Entities (Rectangles)
+        const entities = [
+            { id: 'User', label: 'User', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 18, bold: true } },
+            { id: 'Student', label: 'Student', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Faculty', label: 'Faculty', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Admin', label: 'Admin', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'StudentProfile', label: 'StudentProfile', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Course', label: 'Course', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Subject', label: 'Subject', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Assignment', label: 'Assignment', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Submission', label: 'Submission', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Attendance', label: 'Attendance', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+            { id: 'Grievance', label: 'Grievance', shape: 'box', color: { background: '#ffffff', border: '#000000' }, font: { size: 16 } },
+        ];
+
+        // Relationships (Diamonds)
+        const relationships = [
+            { id: 'ISA', label: 'ISA', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'hasProfile', label: 'has profile', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'enrolledIn', label: 'enrolled in', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'contains', label: 'contains', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'teaches', label: 'teaches', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'creates', label: 'creates', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'forSubject', label: 'for subject', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'submits', label: 'submits', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'belongsTo', label: 'belongs to', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'grades', label: 'grades', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'marks', label: 'marks', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'attFor', label: 'for subject', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'files', label: 'files', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'resolves', label: 'resolves', shape: 'diamond', color: { background: '#ffffff', border: '#000000' } },
+        ];
+
+        // Attributes (Ovals)
+        const attributes = [
+            { id: 'u_id', label: '_id', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' }, font: { multi: true } },
+            { id: 'u_name', label: 'fullName', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'u_email', label: 'email', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'u_role', label: 'role', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'c_name', label: 'name', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'c_code', label: 'code', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'sp_sem', label: 'semester', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'sub_name', label: 'name', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'asg_title', label: 'title', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'subm_marks', label: 'obtainedMarks', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'att_date', label: 'date', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+            { id: 'gr_stat', label: 'status', shape: 'ellipse', color: { background: '#ffffff', border: '#000000' } },
+        ];
+
+        const nodes = new vis.DataSet([...entities, ...relationships, ...attributes]);
+
+        const edges = new vis.DataSet([
+            // ISA Hierarchy
+            { from: 'User', to: 'ISA', color: { color: '#000' } },
+            { from: 'ISA', to: 'Student', color: { color: '#000' } },
+            { from: 'ISA', to: 'Faculty', color: { color: '#000' } },
+            { from: 'ISA', to: 'Admin', color: { color: '#000' } },
+
+            // Attributes
+            { from: 'User', to: 'u_id', color: { color: '#000' } },
+            { from: 'User', to: 'u_name', color: { color: '#000' } },
+            { from: 'User', to: 'u_email', color: { color: '#000' } },
+            { from: 'User', to: 'u_role', color: { color: '#000' } },
+            { from: 'Course', to: 'c_name', color: { color: '#000' } },
+            { from: 'Course', to: 'c_code', color: { color: '#000' } },
+            { from: 'StudentProfile', to: 'sp_sem', color: { color: '#000' } },
+            { from: 'Subject', to: 'sub_name', color: { color: '#000' } },
+            { from: 'Assignment', to: 'asg_title', color: { color: '#000' } },
+            { from: 'Submission', to: 'subm_marks', color: { color: '#000' } },
+            { from: 'Attendance', to: 'att_date', color: { color: '#000' } },
+            { from: 'Grievance', to: 'gr_stat', color: { color: '#000' } },
+
+            // Student Relationships
+            { from: 'Student', to: 'hasProfile', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'hasProfile', to: 'StudentProfile', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+
+            { from: 'StudentProfile', to: 'enrolledIn', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'enrolledIn', to: 'Course', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Course -> Subject
+            { from: 'Course', to: 'contains', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'contains', to: 'Subject', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Faculty -> Subject
+            { from: 'Faculty', to: 'teaches', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'teaches', to: 'Subject', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Faculty -> Assignment
+            { from: 'Faculty', to: 'creates', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'creates', to: 'Assignment', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Assignment -> Subject
+            { from: 'Assignment', to: 'forSubject', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'forSubject', to: 'Subject', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Student -> Submission
+            { from: 'Student', to: 'submits', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'submits', to: 'Submission', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Submission -> Assignment
+            { from: 'Submission', to: 'belongsTo', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'belongsTo', to: 'Assignment', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Faculty -> Submission (Grades)
+            { from: 'Faculty', to: 'grades', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'grades', to: 'Submission', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Faculty -> Attendance
+            { from: 'Faculty', to: 'marks', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'marks', to: 'Attendance', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Attendance -> Subject
+            { from: 'Attendance', to: 'attFor', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'attFor', to: 'Subject', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+
+            // Grievance
+            { from: 'Student', to: 'files', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'files', to: 'Grievance', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+
+            { from: 'Admin', to: 'resolves', label: '1', color: { color: '#000' }, font: { align: 'top' } },
+            { from: 'resolves', to: 'Grievance', label: 'N', color: { color: '#000' }, font: { align: 'top' } },
+        ]);
+
+        const container = document.getElementById('mynetwork');
+        const data = { nodes: nodes, edges: edges };
+        const options = {
+            physics: {
+                barnesHut: { gravitationalConstant: -3000, centralGravity: 0.2, springLength: 150, springConstant: 0.04 },
+                stabilization: { iterations: 200 }
+            },
+            layout: { randomSeed: 42 }
+        };
+        const network = new vis.Network(container, data, options);
+        
+        // Render _id underline manually since visjs multi-font is tricky
+        network.on("afterDrawing", function (ctx) {
+            const nodeId = 'u_id';
+            const nodePosition = network.getPositions([nodeId]);
+            if(nodePosition[nodeId]) {
+                ctx.beginPath();
+                ctx.moveTo(nodePosition[nodeId].x - 10, nodePosition[nodeId].y + 8);
+                ctx.lineTo(nodePosition[nodeId].x + 10, nodePosition[nodeId].y + 8);
+                ctx.stroke();
+            }
+        });
+    </script>
+</body>
+</html>
