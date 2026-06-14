@@ -1,4 +1,4 @@
-# CIMDR EduPortal — College ERP System
+# Academic ERP Module
 
 A production-grade college ERP web application that manages the academic lifecycle — from student enrollment and assignment management to grading, attendance tracking, and institutional analytics.
 
@@ -42,6 +42,6 @@ eduportal/
 ## Roles
 | Role | Access |
 |------|--------|
-| **Student** | View assignments, submit work, check grades/attendance |
+| **Student** | View assignments, submit work, check grades/attendance, request document |
 | **Faculty** | Create assignments, grade, mark attendance, upload materials |
-| **Admin** | Manage users, courses, subjects, analytics, grievances |
+| **Admin** | Manage users, courses, subjects, analytics, grievances,document approve |
